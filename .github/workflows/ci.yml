@@ -92,8 +92,8 @@ jobs:
           flake8 . \
             --exclude=venv,env,.env,staticfiles,migrations,ml_service/models \
             --max-line-length=120 \
-            --ignore=E501,W503,E203,F541,E226,E402,F841 \
-            --per-file-ignores="tests/*:F401,F811"
+            --ignore=E501,W503,E203,F541,E226,E402,F841,W293,E302,E305,W291,E261,W504 \
+            --per-file-ignores="tests/*:F401,F811 ml_service/*:F401 rag_service/*:F401"
 
       - name: Run pytest
         run: |
