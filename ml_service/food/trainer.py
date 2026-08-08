@@ -148,7 +148,7 @@ def train_model(test_size: float = 0.2, random_state: int = 42) -> dict:
     logger.info(f"Metrics saved to {METRICS_PATH}")
 
     # Print summary
-    logger.info(f"\n{'='*50}")
+    logger.info(f"\n{'=' * 50}")
     logger.info(f"Accuracy: {metrics['accuracy']:.4f}")
     logger.info(f"ROC-AUC (weighted): {metrics['roc_auc_weighted']:.4f}")
     logger.info(f"\nClassification Report:")

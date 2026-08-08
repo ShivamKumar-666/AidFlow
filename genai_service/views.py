@@ -53,6 +53,7 @@ class VisionIntakeView(APIView):
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
+
 class MedicineVisionIntakeView(APIView):
     """POST /api/genai/vision/medicine/ — Upload medicine photo, get structured data."""
 

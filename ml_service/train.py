@@ -1,5 +1,5 @@
 import argparse
-import sys
+
 
 def main():
     parser = argparse.ArgumentParser(description="Train ML models for AidFlow.")
@@ -18,6 +18,7 @@ def main():
         from ml_service.medicine import trainer as medicine_trainer
         medicine_trainer.train_model()
         print("=== Medicine Model Training Complete ===")
+
 
 if __name__ == "__main__":
     main()

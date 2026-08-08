@@ -16,6 +16,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='shelterrequest',
             name='fulfilled_by',
-            field=models.ForeignKey(blank=True, help_text='The NGO that fulfilled this request', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='fulfilled_requests', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                blank=True,
+                help_text='The NGO that fulfilled this request',
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='fulfilled_requests',
+                to=settings.AUTH_USER_MODEL),
         ),
     ]

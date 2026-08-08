@@ -442,7 +442,7 @@ if __name__ == "__main__":
         # Test both return types
         result = predictor.predict(sample_input)
         print(f"\n🍽️  Food Quality Prediction")
-        print(f"{'='*50}")
+        print(f"{'=' * 50}")
         print(f"Freshness: {result.freshness_label}")
         print(f"Score: {result.freshness_score}/100")
         print(f"Confidence: {result.confidence}%")
@@ -454,7 +454,7 @@ if __name__ == "__main__":
 
         print(f"\nProbabilities:")
         for cls, prob in result.probabilities.items():
-            print(f"  {cls}: {prob*100:.1f}%")
+            print(f"  {cls}: {prob * 100:.1f}%")
 
         if result.weather_used:
             print(f"\nWeather in {result.weather_used['city']}:")

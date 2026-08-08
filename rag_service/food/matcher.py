@@ -6,8 +6,7 @@ Combines RAG retrieval with business logic for optimal matching.
 import logging
 import math
 from typing import Dict, List, Optional
-from qdrant_client.models import Filter, FieldCondition, MatchValue
-from .ngo_embeddings import search_similar_ngos, upsert_ngo, ensure_collection
+from .ngo_embeddings import search_similar_ngos, upsert_ngo
 
 logger = logging.getLogger(__name__)
 
@@ -114,7 +113,7 @@ def match_donation_to_ngos(
             from django.contrib.auth import get_user_model
             User = get_user_model()
             ngo = User.objects.get(id=ngo_id, role__in=["ngo", "shelter"])
-        except Exception: # Catch Exception since User.DoesNotExist might not be defined if get_user_model fails
+        except Exception:  # Catch Exception since User.DoesNotExist might not be defined if get_user_model fails
             continue
 
         # Distance score

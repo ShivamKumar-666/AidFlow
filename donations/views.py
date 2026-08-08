@@ -7,8 +7,6 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 import re
 
-from ml_service.food.explainer import get_explainer
-from ml_service.food.predictor import get_predictor
 
 from .models import Donation, AgentRun, ShelterRequest
 from .serializers import DonationSerializer, AgentRunSerializer, ShelterRequestSerializer
@@ -59,10 +57,10 @@ class CreateDonationView(generics.CreateAPIView):
                 freshness_label="Analyzing...",
                 confidence=None,
             )
-            
+
             # Fire the unified Celery task
             process_donation_task.delay(donation.id)
-            
+
         else:
             donation = serializer.save(
                 donor=self.request.user,
@@ -80,10 +78,9 @@ class CreateDonationView(generics.CreateAPIView):
                 freshness_score=None,
                 freshness_label="Analyzing...",
             )
-            
+
             # Fire the unified Celery task
             process_donation_task.delay(donation.id)
-
 
     def create(self, request, *args, **kwargs):
         response = super().create(request, *args, **kwargs)
@@ -101,6 +98,7 @@ class DonorDonationsListView(generics.ListAPIView):
     def get_queryset(self):
         return Donation.objects.filter(donor=self.request.user)
 
+
 class DeleteDonationView(generics.DestroyAPIView):
     serializer_class = DonationSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -117,7 +115,7 @@ class ListDonationsView(generics.ListAPIView):
 
     def get_queryset(self):
         user = self.request.user
-        
+
         status_filter = self.request.query_params.get("status")
 
         if user.role == "donor":
@@ -167,6 +165,7 @@ class DonationUpdateView(generics.UpdateAPIView):
             instance.claimed_at = timezone.now()
             instance.save()
 
+
 class LatestAgentRunView(generics.RetrieveAPIView):
     serializer_class = AgentRunSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -186,13 +185,13 @@ class MapDataAPIView(APIView):
 
     def get(self, request):
         from users.models import CustomUser
-        
+
         ngos = CustomUser.objects.filter(role="ngo", latitude__isnull=False, longitude__isnull=False)
         active_donations = Donation.objects.filter(status__in=["pending", "claimed"])
-        
+
         matched_ngo_ids = set()
         donations_data = []
-        
+
         for d in active_donations:
             lat, lng = None, None
             # Extract coordinates if format is "Lat: 19.xx, Lng: 72.xx"
@@ -200,11 +199,11 @@ class MapDataAPIView(APIView):
             if match:
                 lat = float(match.group(1))
                 lng = float(match.group(2))
-                
+
             matched_id = d.recipient_id if d.status == "claimed" else None
             if matched_id:
                 matched_ngo_ids.add(matched_id)
-                
+
             if lat is not None and lng is not None:
                 donations_data.append({
                     "id": d.id,
@@ -214,7 +213,7 @@ class MapDataAPIView(APIView):
                     "lng": lng,
                     "matched_ngo_id": matched_id
                 })
-                
+
         ngos_data = []
         for ngo in ngos:
             ngos_data.append({
@@ -224,11 +223,12 @@ class MapDataAPIView(APIView):
                 "lng": ngo.longitude,
                 "isMatched": ngo.id in matched_ngo_ids
             })
-            
+
         return Response({
             "donations": donations_data,
             "ngos": ngos_data
         })
+
 
 class ShelterInventoryView(generics.ListAPIView):
     serializer_class = DonationSerializer
@@ -238,15 +238,16 @@ class ShelterInventoryView(generics.ListAPIView):
         user = self.request.user
         if user.role != "shelter":
             return Donation.objects.none()
-            
+
         # Get all donations claimed by NGOs
-        # We can sort them by distance in the frontend or DB, 
+        # We can sort them by distance in the frontend or DB,
         # but since we already have distance_km in the serializer, we return them all
-        # and sort in frontend or custom sort here. 
+        # and sort in frontend or custom sort here.
         # For simplicity, return all CLAIMED (exclude delivered as they are no longer in inventory)
         return Donation.objects.filter(
             status__in=["claimed", "Matched", "matched", "picked_up"]
         ).exclude(recipient__isnull=True).order_by("-updated_at")
+
 
 class ShelterRequestViewSet(generics.ListCreateAPIView):
     serializer_class = ShelterRequestSerializer
@@ -257,42 +258,42 @@ class ShelterRequestViewSet(generics.ListCreateAPIView):
         if user.role == "ngo":
             import math
             from django.utils import timezone
-            
+
             from django.db.models import Q
             open_requests = ShelterRequest.objects.filter(Q(status="open") | Q(status="fulfilled", fulfilled_by=user))
             valid_ids = []
             now = timezone.now()
-            
+
             for req in open_requests:
                 hours_old = (now - req.created_at).total_seconds() / 3600.0
-                
+
                 if hours_old < 1:
                     max_radius = 10.0
                 elif hours_old < 3:
                     max_radius = 25.0
                 else:
                     max_radius = 100.0
-                    
+
                 if not user.latitude or not user.longitude or not req.shelter.latitude or not req.shelter.longitude:
                     valid_ids.append(req.id)
                     continue
-                    
+
                 R = 6371.0
                 lat1 = math.radians(float(user.latitude))
                 lon1 = math.radians(float(user.longitude))
                 lat2 = math.radians(float(req.shelter.latitude))
                 lon2 = math.radians(float(req.shelter.longitude))
-                
+
                 dlon = lon2 - lon1
                 dlat = lat2 - lat1
-                
+
                 a = math.sin(dlat / 2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2)**2
                 c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
                 distance = R * c
-                
+
                 if distance <= max_radius:
                     valid_ids.append(req.id)
-                    
+
             return ShelterRequest.objects.filter(id__in=valid_ids).order_by("-created_at")
         elif user.role == "shelter":
             # Include both open and fulfilled for the Shelter's view
@@ -301,6 +302,7 @@ class ShelterRequestViewSet(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(shelter=self.request.user)
+
 
 class FulfillShelterRequestView(generics.UpdateAPIView):
     queryset = ShelterRequest.objects.filter(status="open")
@@ -311,12 +313,13 @@ class FulfillShelterRequestView(generics.UpdateAPIView):
     def update(self, request, *args, **kwargs):
         if request.user.role != "ngo":
             return Response({"error": "Only NGOs can fulfill requests"}, status=403)
-            
+
         shelter_req = self.get_object()
         shelter_req.status = "fulfilled"
         shelter_req.fulfilled_by = request.user
         shelter_req.save()
         return Response(self.get_serializer(shelter_req).data)
+
 
 class RequestDonationTransferView(generics.UpdateAPIView):
     queryset = Donation.objects.all()
@@ -328,10 +331,11 @@ class RequestDonationTransferView(generics.UpdateAPIView):
         donation = self.get_object()
         if request.user.role != "shelter":
             return Response({"error": "Only shelters can request transfer"}, status=403)
-            
+
         donation.requested_by_shelter = request.user
         donation.save()
         return Response(self.get_serializer(donation).data)
+
 
 class MarkDonationReceivedView(generics.UpdateAPIView):
     queryset = Donation.objects.all()
@@ -349,4 +353,3 @@ class MarkDonationReceivedView(generics.UpdateAPIView):
             donation.save()
             return Response(self.get_serializer(donation).data)
         return Response({"error": "Unauthorized"}, status=403)
-

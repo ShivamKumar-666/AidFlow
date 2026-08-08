@@ -1,3 +1,6 @@
+from django.urls import path
+from .models import AgentPipeline
+from django.template.response import TemplateResponse
 from django.contrib import admin
 
 from .models import Donation
@@ -45,9 +48,6 @@ class DonationAdmin(admin.ModelAdmin):
         ),
     )
 
-from django.urls import path
-from django.template.response import TemplateResponse
-from .models import AgentPipeline
 
 @admin.register(AgentPipeline)
 class AgentPipelineAdmin(admin.ModelAdmin):

@@ -1,10 +1,10 @@
 import logging
 import shap
-import pandas as pd
 from typing import Dict, List, Any
 from .predictor import get_medicine_predictor
 
 logger = logging.getLogger(__name__)
+
 
 class MedicineExplainer:
     def __init__(self):
@@ -16,7 +16,7 @@ class MedicineExplainer:
         if not self.predictor.is_loaded():
             logger.warning("Predictor not loaded, SHAP cannot initialize.")
             return
-            
+
         try:
             # TreeExplainer is fast and accurate for XGBoost
             self.explainer = shap.TreeExplainer(self.predictor.model)
@@ -35,14 +35,14 @@ class MedicineExplainer:
         try:
             # Build features for prediction
             df_features = self.predictor.feature_builder.build_features(input_data)
-            
+
             # Predict to know which class we are explaining
             probas = self.predictor.model.predict_proba(df_features)[0]
             pred_class = int(probas.argmax())
-            
+
             # Get SHAP values
             shap_values = self.explainer.shap_values(df_features)
-            
+
             # For multi-class, shap_values is a list of arrays (one per class)
             # We want to explain the predicted class
             if isinstance(shap_values, list):
@@ -52,9 +52,9 @@ class MedicineExplainer:
                 class_shap_values = shap_values[0, :, pred_class]
             else:
                 class_shap_values = shap_values[0]
-                
+
             feature_names = df_features.columns.tolist()
-            
+
             # Combine into list of dicts
             contributions = []
             for i, feat_name in enumerate(feature_names):
@@ -65,17 +65,19 @@ class MedicineExplainer:
                     "contribution": float(val),
                     "impact": "positive" if val > 0 else "negative"
                 })
-                
+
             # Sort by absolute contribution magnitude
             contributions.sort(key=lambda x: abs(x["contribution"]), reverse=True)
-            
+
             return contributions[:top_n]
-            
+
         except Exception as e:
             logger.error(f"Failed to generate SHAP explanation: {e}")
             return []
 
+
 _explainer_instance = None
+
 
 def get_medicine_explainer() -> MedicineExplainer:
     global _explainer_instance

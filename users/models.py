@@ -67,7 +67,8 @@ class CustomUser(AbstractUser):
     # Medicine capabilities
     accepts_medicine = models.BooleanField(default=False, help_text="Can this NGO accept and distribute medicine?")
     requires_cold_chain = models.BooleanField(default=False, help_text="Does this NGO have cold chain capabilities?")
-    current_medicine_capacity_units = models.IntegerField(default=0, help_text="How many units of medicine can they accept right now?")
+    current_medicine_capacity_units = models.IntegerField(
+        default=0, help_text="How many units of medicine can they accept right now?")
 
     # Geo-Location
     latitude = models.FloatField(null=True, blank=True)

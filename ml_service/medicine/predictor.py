@@ -1,7 +1,7 @@
 import logging
 import os
 from dataclasses import asdict, dataclass
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 import joblib
 import numpy as np
 import xgboost as xgb
@@ -13,6 +13,7 @@ MODEL_DIR = os.path.join(BASE_DIR, "models")
 MODEL_PATH = os.path.join(MODEL_DIR, "viability_xgb_v1.json")
 ENCODER_PATH = os.path.join(MODEL_DIR, "feature_builder_v1.pkl")
 
+
 @dataclass
 class MedicinePredictionResult:
     label_id: int  # 0=Safe, 1=Marginal, 2=Unsafe
@@ -22,6 +23,7 @@ class MedicinePredictionResult:
 
     def to_dict(self):
         return asdict(self)
+
 
 class ViabilityPredictor:
     def __init__(self):
@@ -58,7 +60,7 @@ class ViabilityPredictor:
             raise RuntimeError("Medicine model not loaded.")
 
         df_features = self.feature_builder.build_features(input_data)
-        
+
         probas = self.model.predict_proba(df_features)[0]
         pred_label_id = int(np.argmax(probas))
         confidence = float(np.max(probas))
@@ -66,7 +68,7 @@ class ViabilityPredictor:
         confidence = max(0.45, min(0.89, confidence))
 
         label_map = {0: "Safe", 1: "Marginal", 2: "Unsafe"}
-        
+
         return MedicinePredictionResult(
             label_id=pred_label_id,
             label_name=label_map[pred_label_id],
@@ -78,7 +80,9 @@ class ViabilityPredictor:
             }
         )
 
+
 _predictor_instance = None
+
 
 def get_medicine_predictor() -> ViabilityPredictor:
     global _predictor_instance

@@ -4,6 +4,7 @@ from donations.models import Donation, AgentRun
 
 User = get_user_model()
 
+
 @pytest.mark.django_db
 class TestDonationModels:
     def test_create_donation(self):

@@ -13,11 +13,16 @@ class CustomUserAdmin(UserAdmin):
 
     # Add our custom fields to the "Edit User" page
     fieldsets = UserAdmin.fieldsets + (
-        ("Extra Profile Info", {"fields": ("role", "phone", "address", "capacity_kg")}),
-        ("Location Data", {"fields": ("latitude", "longitude")}),
-        ("Donor Classification", {"fields": ("donor_type", "can_donate_medicine")}),
-        ("License Verification", {"fields": ("verification_status", "license_image", "license_number", "license_authority", "license_expiry", "license_verified_at", "license_ai_notes")}),
-    )
+        ("Extra Profile Info", {
+            "fields": (
+                "role", "phone", "address", "capacity_kg")}), ("Location Data", {
+                    "fields": (
+                        "latitude", "longitude")}), ("Donor Classification", {
+                            "fields": (
+                                "donor_type", "can_donate_medicine")}), ("License Verification", {
+                                    "fields": (
+                                        "verification_status", "license_image", "license_number", "license_authority", "license_expiry", "license_verified_at", "license_ai_notes")}), )
+
 
 @admin.register(SystemMap)
 class SystemMapAdmin(admin.ModelAdmin):
@@ -41,7 +46,7 @@ class SystemMapAdmin(admin.ModelAdmin):
                 "username": u.username,
                 "url": reverse('admin:users_customuser_change', args=[u.id])
             })
-        
+
         context = {
             "users_json": json.dumps(users_data),
             "opts": self.model._meta

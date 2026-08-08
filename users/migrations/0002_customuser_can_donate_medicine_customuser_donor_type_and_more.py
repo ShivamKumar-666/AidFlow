@@ -13,46 +13,89 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='customuser',
             name='can_donate_medicine',
-            field=models.BooleanField(default=False, help_text='Unlocked once medical license is verified.'),
+            field=models.BooleanField(
+                default=False,
+                help_text='Unlocked once medical license is verified.'),
         ),
         migrations.AddField(
             model_name='customuser',
             name='donor_type',
-            field=models.CharField(blank=True, choices=[('individual', 'Individual'), ('pharmacy', 'Pharmacy / Clinic'), ('clinic_hospital', 'Clinic / Hospital'), ('organization', 'Organisation')], default='individual', max_length=20),
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ('individual',
+                     'Individual'),
+                    ('pharmacy',
+                     'Pharmacy / Clinic'),
+                    ('clinic_hospital',
+                     'Clinic / Hospital'),
+                    ('organization',
+                     'Organisation')],
+                default='individual',
+                max_length=20),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_ai_notes',
-            field=models.TextField(blank=True, default='', help_text='Raw AI analysis notes.'),
+            field=models.TextField(
+                blank=True,
+                default='',
+                help_text='Raw AI analysis notes.'),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_authority',
-            field=models.CharField(blank=True, default='', max_length=200),
+            field=models.CharField(
+                blank=True,
+                default='',
+                max_length=200),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_expiry',
-            field=models.CharField(blank=True, default='', max_length=50),
+            field=models.CharField(
+                blank=True,
+                default='',
+                max_length=50),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_image',
-            field=models.ImageField(blank=True, help_text='Uploaded medical license / registration certificate.', null=True, upload_to='licenses/'),
+            field=models.ImageField(
+                blank=True,
+                help_text='Uploaded medical license / registration certificate.',
+                null=True,
+                upload_to='licenses/'),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_number',
-            field=models.CharField(blank=True, default='', max_length=100),
+            field=models.CharField(
+                blank=True,
+                default='',
+                max_length=100),
         ),
         migrations.AddField(
             model_name='customuser',
             name='license_verified_at',
-            field=models.DateTimeField(blank=True, null=True),
+            field=models.DateTimeField(
+                blank=True,
+                null=True),
         ),
         migrations.AddField(
             model_name='customuser',
             name='verification_status',
-            field=models.CharField(choices=[('unverified', 'Unverified'), ('pending', 'Pending Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='unverified', max_length=20),
+            field=models.CharField(
+                choices=[
+                    ('unverified',
+                     'Unverified'),
+                    ('pending',
+                     'Pending Review'),
+                    ('approved',
+                     'Approved'),
+                    ('rejected',
+                     'Rejected')],
+                default='unverified',
+                max_length=20),
         ),
     ]

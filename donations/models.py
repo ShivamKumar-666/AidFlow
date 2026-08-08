@@ -117,6 +117,7 @@ class AgentRun(models.Model):
         food_name = self.donation.food_name if self.donation else "N/A"
         return f"Run for {food_name} — {self.status}"
 
+
 class AgentPipeline(Donation):
     class Meta:
         proxy = True
@@ -124,22 +125,27 @@ class AgentPipeline(Donation):
         verbose_name_plural = "Agent Pipelines"
 
 
-
 class ShelterRequest(models.Model):
     class Status(models.TextChoices):
         OPEN = "open", "Open"
         FULFILLED = "fulfilled", "Fulfilled"
         CANCELLED = "cancelled", "Cancelled"
-        
+
     shelter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shelter_requests")
-    fulfilled_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="fulfilled_requests", help_text="The NGO that fulfilled this request")
+    fulfilled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="fulfilled_requests",
+        help_text="The NGO that fulfilled this request")
     resource_type = models.CharField(max_length=20, help_text="food or medicine")
     quantity_needed = models.CharField(max_length=100, help_text="e.g., '50 meals', '10 boxes of paracetamol'")
     description = models.TextField(blank=True)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.OPEN)
-    
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     def __str__(self):
         return f"{self.shelter.username} needs {self.quantity_needed} of {self.resource_type} ({self.status})"

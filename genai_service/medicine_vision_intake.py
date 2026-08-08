@@ -27,6 +27,7 @@ Rules:
 - Focus on what you CAN see — don't guess wildly.
 - Return ONLY the JSON object, no explanation text."""
 
+
 def extract_medicine_from_image(image_bytes: bytes, filename: str = "") -> dict:
     client = get_client()
 
@@ -72,17 +73,18 @@ def extract_medicine_from_image(image_bytes: bytes, filename: str = "") -> dict:
             "confidence": 0.0,
         }
 
+
 def _validate_result(result: dict) -> dict:
     valid_drug_types = ["Antibiotic", "Painkiller", "Vaccine", "Insulin", "Vitamin", "Syrup", "Ointment", "Other"]
-    
+
     if result.get("drug_type") not in valid_drug_types:
         result["drug_type"] = "Other"
-        
+
     result["months_to_expiry"] = float(result.get("months_to_expiry", -1))
     result["is_damaged"] = bool(result.get("is_damaged", False))
     result["is_refrigerated_properly"] = bool(result.get("is_refrigerated_properly", True))
     result["quantity_units"] = int(result.get("quantity_units", 1))
     result["confidence"] = max(0.0, min(1.0, float(result.get("confidence", 0.5))))
-    
+
     result["success"] = True
     return result

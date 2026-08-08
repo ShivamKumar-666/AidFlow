@@ -18,32 +18,53 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='donation',
             name='donor',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='donations', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='donations',
+                to=settings.AUTH_USER_MODEL),
         ),
         migrations.AddField(
             model_name='donation',
             name='recipient',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='claimed_donations', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='claimed_donations',
+                to=settings.AUTH_USER_MODEL),
         ),
         migrations.AddField(
             model_name='agentrun',
             name='donation',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='agent_runs', to='donations.donation'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='agent_runs',
+                to='donations.donation'),
         ),
         migrations.AddIndex(
             model_name='donation',
-            index=models.Index(fields=['status'], name='donations_d_status_73ca83_idx'),
+            index=models.Index(
+                fields=['status'],
+                name='donations_d_status_73ca83_idx'),
         ),
         migrations.AddIndex(
             model_name='donation',
-            index=models.Index(fields=['donor'], name='donations_d_donor_i_b67ace_idx'),
+            index=models.Index(
+                fields=['donor'],
+                name='donations_d_donor_i_b67ace_idx'),
         ),
         migrations.AddIndex(
             model_name='agentrun',
-            index=models.Index(fields=['donation'], name='donations_a_donatio_7caaaa_idx'),
+            index=models.Index(
+                fields=['donation'],
+                name='donations_a_donatio_7caaaa_idx'),
         ),
         migrations.AddIndex(
             model_name='agentrun',
-            index=models.Index(fields=['status'], name='donations_a_status_7cd343_idx'),
+            index=models.Index(
+                fields=['status'],
+                name='donations_a_status_7cd343_idx'),
         ),
     ]

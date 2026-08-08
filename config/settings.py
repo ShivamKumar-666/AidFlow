@@ -3,6 +3,8 @@ Django settings for config project.
 EcoFeast 2.0 — Environment-based configuration.
 """
 
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 import logging
 import os
 from pathlib import Path
@@ -15,7 +17,6 @@ logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-from django.core.exceptions import ImproperlyConfigured
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY or "your_key_here" in SECRET_KEY.lower():
@@ -79,7 +80,6 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # Database — PostgreSQL via dj-database-url, falls back to SQLite
-import dj_database_url
 
 _db_url = os.getenv("DATABASE_URL", "")
 if _db_url and "postgres" in _db_url:
@@ -126,9 +126,15 @@ REST_FRAMEWORK = {
 }
 
 # CORS & CSRF
-CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174,http://localhost:8000").split(",")
+CORS_ALLOWED_ORIGINS = os.getenv(
+    "CORS_ALLOWED_ORIGINS",
+    "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174,http://localhost:8000").split(",")
 CORS_ALLOW_CREDENTIALS = True
-CSRF_TRUSTED_ORIGINS = ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174"]
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174"]
 
 # Celery Configuration (Redis)
 CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379/0")

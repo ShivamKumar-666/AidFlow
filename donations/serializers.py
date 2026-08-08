@@ -11,7 +11,7 @@ class DonationSerializer(serializers.ModelSerializer):
     lat = serializers.ReadOnlyField(source="donor.latitude")
     lng = serializers.ReadOnlyField(source="donor.longitude")
     goods_type = serializers.ReadOnlyField(source="donation_type")
-    
+
     distance_km = serializers.SerializerMethodField()
     is_hidden = serializers.SerializerMethodField()
 
@@ -24,25 +24,25 @@ class DonationSerializer(serializers.ModelSerializer):
         request = self.context.get('request')
         if not request or not request.user.is_authenticated:
             return None
-            
+
         user = request.user
         if not user.latitude or not user.longitude or not obj.donor.latitude or not obj.donor.longitude:
             return None
-            
+
         # Haversine formula
-        R = 6371.0 # Earth radius in km
+        R = 6371.0  # Earth radius in km
         lat1 = math.radians(float(user.latitude))
         lon1 = math.radians(float(user.longitude))
         lat2 = math.radians(float(obj.donor.latitude))
         lon2 = math.radians(float(obj.donor.longitude))
-        
+
         dlon = lon2 - lon1
         dlat = lat2 - lat1
-        
+
         a = math.sin(dlat / 2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2)**2
         c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
         distance = R * c
-        
+
         return round(distance, 1)
 
     def get_is_hidden(self, obj):
@@ -109,7 +109,7 @@ class DonationSerializer(serializers.ModelSerializer):
             "recipient",
             "shap_explanation",
         ]
-        
+
         extra_kwargs = {
             "food_name": {"required": False, "allow_blank": True},
             "quantity_kg": {"required": False, "default": 0.0},
@@ -118,42 +118,44 @@ class DonationSerializer(serializers.ModelSerializer):
             "pickup_address": {"required": False, "allow_blank": True},
         }
 
+
 class AgentRunSerializer(serializers.ModelSerializer):
     class Meta:
         model = AgentRun
         fields = "__all__"
+
 
 class ShelterRequestSerializer(serializers.ModelSerializer):
     shelter_name = serializers.ReadOnlyField(source="shelter.username")
     shelter_lat = serializers.ReadOnlyField(source="shelter.latitude")
     shelter_lng = serializers.ReadOnlyField(source="shelter.longitude")
     fulfilled_by_details = UserSerializer(source="fulfilled_by", read_only=True)
-    
+
     distance_km = serializers.SerializerMethodField()
 
     def get_distance_km(self, obj):
         request = self.context.get('request')
         if not request or not request.user.is_authenticated:
             return None
-            
+
         user = request.user
         if not user.latitude or not user.longitude or not obj.shelter.latitude or not obj.shelter.longitude:
             return None
-            
+
         import math
-        R = 6371.0 # Earth radius in km
+        R = 6371.0  # Earth radius in km
         lat1 = math.radians(float(user.latitude))
         lon1 = math.radians(float(user.longitude))
         lat2 = math.radians(float(obj.shelter.latitude))
         lon2 = math.radians(float(obj.shelter.longitude))
-        
+
         dlon = lon2 - lon1
         dlat = lat2 - lat1
-        
+
         a = math.sin(dlat / 2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2)**2
         c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
         distance = R * c
-        
+
         return round(distance, 1)
 
     class Meta:
