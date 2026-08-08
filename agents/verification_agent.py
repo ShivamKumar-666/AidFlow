@@ -22,6 +22,14 @@ def verification_agent(state: DonationState) -> DonationState:
     """
     logger.info("VERIFY: Running plausibility checks")
 
+    if state.get("donation_type") == "medicine":
+        logger.info("VERIFY: Skipping food plausibility checks for medicine donation")
+        state["is_valid"] = True
+        state["anomalies"] = []
+        state["verification_notes"] = ["Medicine donation: plausibility checks bypassed."]
+        state["status"] = "verify_complete"
+        return state
+
     anomalies = []
     notes = []
 

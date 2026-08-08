@@ -9,6 +9,18 @@ class CustomUser(AbstractUser):
         SHELTER = "shelter", "Shelter"
         RESTAURANT = "restaurant", "Restaurant"
 
+    class DonorType(models.TextChoices):
+        INDIVIDUAL = "individual", "Individual"
+        PHARMACY = "pharmacy", "Pharmacy / Clinic"
+        CLINIC_HOSPITAL = "clinic_hospital", "Clinic / Hospital"
+        ORGANIZATION = "organization", "Organisation"
+
+    class VerificationStatus(models.TextChoices):
+        UNVERIFIED = "unverified", "Unverified"
+        PENDING = "pending", "Pending Review"
+        APPROVED = "approved", "Approved"
+        REJECTED = "rejected", "Rejected"
+
     role = models.CharField(
         max_length=20,
         choices=UserRole.choices,
@@ -16,12 +28,46 @@ class CustomUser(AbstractUser):
         help_text="The primary role of this user in the ecosystem.",
     )
 
+    # --- Donor Classification ---
+    donor_type = models.CharField(
+        max_length=20,
+        choices=DonorType.choices,
+        default=DonorType.INDIVIDUAL,
+        blank=True,
+    )
+    can_donate_medicine = models.BooleanField(
+        default=False,
+        help_text="Unlocked once medical license is verified.",
+    )
+
+    # --- License Verification ---
+    verification_status = models.CharField(
+        max_length=20,
+        choices=VerificationStatus.choices,
+        default=VerificationStatus.UNVERIFIED,
+    )
+    license_image = models.ImageField(
+        upload_to="licenses/",
+        null=True, blank=True,
+        help_text="Uploaded medical license / registration certificate.",
+    )
+    license_number = models.CharField(max_length=100, blank=True, default="")
+    license_authority = models.CharField(max_length=200, blank=True, default="")
+    license_expiry = models.CharField(max_length=50, blank=True, default="")
+    license_verified_at = models.DateTimeField(null=True, blank=True)
+    license_ai_notes = models.TextField(blank=True, default="", help_text="Raw AI analysis notes.")
+
     # Contact & Profile Details
     phone = models.CharField(max_length=15, blank=True, null=True)
     address = models.TextField(blank=True, null=True)
 
     # For NGOs/Shelters: How much food can they accept?
     capacity_kg = models.IntegerField(blank=True, null=True, help_text="Max storage capacity in KG (for Shelters/NGOs)")
+
+    # Medicine capabilities
+    accepts_medicine = models.BooleanField(default=False, help_text="Can this NGO accept and distribute medicine?")
+    requires_cold_chain = models.BooleanField(default=False, help_text="Does this NGO have cold chain capabilities?")
+    current_medicine_capacity_units = models.IntegerField(default=0, help_text="How many units of medicine can they accept right now?")
 
     # Geo-Location
     latitude = models.FloatField(null=True, blank=True)
@@ -76,6 +122,13 @@ class CustomUser(AbstractUser):
 
     def __str__(self):
         return f"{self.username} ({self.get_role_display()})"
+
+
+class SystemMap(CustomUser):
+    class Meta:
+        proxy = True
+        verbose_name = "System Map"
+        verbose_name_plural = "System Maps"
 
     def generate_capability_document(self) -> str:
         """

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0a0f1e;
+  color: #f1f5f9;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not(.text-white), select:not(.text-white), textarea:not(.text-white) {
+  color: #0f172a; /* Ensure text is dark and visible on light input backgrounds */
+}
+
+/* AidFlow design tokens */
+:root {
+  --bg-base: #0a0f1e;
+  --bg-panel: #111827;
+  --bg-card: #1a2235;
+  --border: #1e2d40;
+  --accent-medicine: #06b6d4; /* Keep cyan */
+  --accent-food: #4f46e5; /* Indigo */
+  --accent-danger: #c026d3; /* Fuchsia */
+  --accent-warn: #f59e0b; /* Keep amber */
+  --text-primary: #f1f5f9;
+  --text-muted: #64748b;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0f1e; }
+::-webkit-scrollbar-thumb { background: #1e2d40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #06b6d4; }

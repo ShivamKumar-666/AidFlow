@@ -10,3 +10,9 @@ donations/food_quality_model.pkl
 .vscode/
 staticfiles/
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local

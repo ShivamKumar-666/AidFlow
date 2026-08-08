@@ -13,6 +13,7 @@ class DonationState(TypedDict):
     donation_id: Optional[int]
     donor_id: Optional[int]
     donor_username: str
+    donation_type: str
     food_name: str
     description: str
     quantity_kg: float

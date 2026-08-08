@@ -1,14 +1,20 @@
 from django.urls import path
 
-from .views import RegisterUserView, UserProfileUpdateView, landing_view, login_view, logout_view, register_view
+from .views import (
+    CurrentUserAPIView,
+    LicenseVerifyView,
+    LoginAPIView,
+    LogoutAPIView,
+    RegisterUserView,
+    UserProfileUpdateView,
+)
 
 urlpatterns = [
-    # API ENDPOINT (For the Register Form to talk to)
-    path("api/register/", RegisterUserView.as_view(), name="register-api"),
-    # FRONTEND PAGES (For Humans)
-    path("", landing_view, name="landing"),  # <--- This loads landing.html
-    path("login/", login_view, name="login-ui"),
-    path("signup/", register_view, name="register-ui"),  # <--- This loads register.html
-    path("logout/", logout_view, name="logout-ui"),
+    # JSON API ENDPOINTS
+    path("login/", LoginAPIView.as_view(), name="login-api"),
+    path("register/", RegisterUserView.as_view(), name="register-api"),
+    path("logout/", LogoutAPIView.as_view(), name="logout-api"),
+    path("me/", CurrentUserAPIView.as_view(), name="me-api"),
     path("profile/update/", UserProfileUpdateView.as_view(), name="profile-update"),
+    path("verify-license/", LicenseVerifyView.as_view(), name="verify-license"),
 ]

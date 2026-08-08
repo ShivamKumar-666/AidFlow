@@ -1,6 +1,6 @@
-# EcoFeast 2.0 — Project Overview
+# AidFlow — Project Overview
 
-**EcoFeast** is an autonomous, multi-agent food-rescue orchestration system built on top of Django. It integrates classical Machine Learning (XGBoost + SHAP), GenAI (Llama 3/4 via Groq), RAG (SentenceTransformers + Qdrant), and Agentic AI (LangGraph orchestrator) to coordinate food redistribution from donors to NGOs.
+**AidFlow** is an autonomous, multi-agent food and medicine rescue orchestration system built on top of Django. It integrates classical Machine Learning (XGBoost + SHAP), GenAI (Llama 3/4 via Groq), RAG (SentenceTransformers + Qdrant), and Agentic AI (LangGraph orchestrator) to coordinate food and medicine redistribution from donors to NGOs.
 
 ---
 
@@ -66,7 +66,7 @@ graph TD
 Below is the layout of the primary components of the project:
 
 ```bash
-EcoFeast/
+AidFlow/
 ├── manage.py              # Django command line utility
 ├── requirements.txt       # Project dependencies
 ├── pyproject.toml         # Packaging configuration
@@ -136,10 +136,12 @@ EcoFeast/
 ## 🛠️ Tech Stack & Key Layers
 
 ### 1. The Classical ML Layer (`ml_service/`)
-* **Objective:** Predict the freshness of food items based on time elapsed, sensory attributes (smell, texture, moisture), and environmental factors.
-* **Model:** XGBoost Classifier (`mlogloss` objective for multi-class classification) saving to `freshness_xgb_v1.json`.
-* **Explainability:** SHAP explainer returns the top contributing features, explaining *why* a particular freshness score was predicted.
-* **Train-Serve Consistency:** A shared `FeatureBuilder` handles scaling, categorical encoding, and feature extraction for both training (`trainer.py`) and inference (`predictor.py`), avoiding train/serve skew.
+* **Food Freshness:** Predicts freshness based on time elapsed, sensory attributes, and environmental factors using XGBoost.
+* **Medicine Viability:** Predicts safety (Safe/Marginal/Unsafe) of medicine based on cold chain limits and expiry.
+  * > **Accuracy Caveat:** Near-ceiling metrics for the medicine model (99.4% accuracy) reflect rule-derived synthetic labels; validates pipeline correctness, not real-world generalization.
+* **Model:** XGBoost Classifier (`mlogloss` objective for multi-class classification).
+* **Explainability:** SHAP explainer returns the top contributing features, explaining *why* a particular score was predicted.
+* **Train-Serve Consistency:** A shared `FeatureBuilder` handles scaling, categorical encoding, and feature extraction for both training and inference.
 
 ### 2. The GenAI Layer (`genai_service/`)
 * **Conversational Chat Intake:** Parses natural language descriptions (e.g., *"Leftover paneer curry from lunch, refrigerated since 2 PM in plastic containers, around 8kg"*) using Groq Llama 3 70B in JSON mode, mapping them to structured form fields.

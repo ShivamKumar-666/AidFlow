@@ -32,8 +32,8 @@ def intake_agent(state: DonationState) -> DonationState:
 
     try:
         # Import ML components
-        from ml_service.explainer import get_explainer
-        from ml_service.predictor import get_predictor
+        from ml_service.food.explainer import get_explainer
+        from ml_service.food.predictor import get_predictor
 
         predictor = get_predictor()
         explainer = get_explainer()
@@ -51,22 +51,34 @@ def intake_agent(state: DonationState) -> DonationState:
             "smell": state.get("smell", "neutral"),
         }
 
-        # Predict freshness
-        prediction = predictor.predict(ml_input)
-        shap_features = explainer.explain(ml_input, top_n=3)
+        if state.get("donation_type") == "medicine":
+            logger.info("INTAKE: Bypassing freshness prediction for medicine donation")
+            state["freshness_score"] = 1.0
+            state["freshness_label"] = "Verified"
+            state["ml_confidence"] = 1.0
+            state["shap_explanation"] = []
+            trail_entry["result"] = {
+                "freshness_score": 1.0,
+                "freshness_label": "Verified",
+                "confidence": 1.0,
+            }
+        else:
+            # Predict freshness
+            prediction = predictor.predict(ml_input)
+            shap_features = explainer.explain(ml_input, top_n=3)
 
-        state["freshness_score"] = prediction.freshness_score
-        state["freshness_label"] = prediction.freshness_label
-        state["ml_confidence"] = prediction.confidence
-        state["shap_explanation"] = shap_features
+            state["freshness_score"] = prediction.freshness_score
+            state["freshness_label"] = prediction.freshness_label
+            state["ml_confidence"] = prediction.confidence
+            state["shap_explanation"] = shap_features
 
-        trail_entry["result"] = {
-            "freshness_score": prediction.freshness_score,
-            "freshness_label": prediction.freshness_label,
-            "confidence": prediction.confidence,
-        }
+            trail_entry["result"] = {
+                "freshness_score": prediction.freshness_score,
+                "freshness_label": prediction.freshness_label,
+                "confidence": prediction.confidence,
+            }
 
-        logger.info(f"INTAKE: Freshness={prediction.freshness_label} ({prediction.freshness_score}%)")
+            logger.info(f"INTAKE: Freshness={prediction.freshness_label} ({prediction.freshness_score}%)")
 
     except Exception as e:
         logger.error(f"INTAKE: ML prediction failed: {e}")

@@ -10,12 +10,12 @@ class TestFeatureBuilder:
     """Tests for FeatureBuilder class."""
 
     def test_feature_builder_import(self):
-        from ml_service.feature_builder import FeatureBuilder
+        from ml_service.food.feature_builder import FeatureBuilder
 
         assert FeatureBuilder is not None
 
     def test_feature_builder_initialization(self):
-        from ml_service.feature_builder import FeatureBuilder
+        from ml_service.food.feature_builder import FeatureBuilder
 
         fb = FeatureBuilder()
         assert fb is not None
@@ -24,7 +24,7 @@ class TestFeatureBuilder:
     def test_feature_builder_fit_transform(self):
         import pandas as pd
 
-        from ml_service.feature_builder import FeatureBuilder
+        from ml_service.food.feature_builder import FeatureBuilder
 
         fb = FeatureBuilder()
         sample_data = pd.DataFrame(
@@ -52,7 +52,7 @@ class TestFeatureBuilder:
     def test_feature_builder_transform_consistency(self):
         import pandas as pd
 
-        from ml_service.feature_builder import FeatureBuilder
+        from ml_service.food.feature_builder import FeatureBuilder
 
         fb = FeatureBuilder()
         sample_data = pd.DataFrame(
@@ -79,7 +79,7 @@ class TestFeatureBuilder:
         np.testing.assert_array_equal(X1, X2)
 
     def test_feature_builder_feature_names(self):
-        from ml_service.feature_builder import FeatureBuilder
+        from ml_service.food.feature_builder import FeatureBuilder
 
         FeatureBuilder()
         # This will be tested after we add the alias property
@@ -92,26 +92,26 @@ class TestPredictor:
     """Tests for Predictor class."""
 
     def test_predictor_import(self):
-        from ml_service.predictor import FreshnessPredictor as Predictor
+        from ml_service.food.predictor import FreshnessPredictor as Predictor
 
         assert Predictor is not None
 
     def test_predictor_singleton(self):
-        from ml_service.predictor import get_predictor
+        from ml_service.food.predictor import get_predictor
 
         p1 = get_predictor()
         p2 = get_predictor()
         assert p1 is p2
 
     def test_predictor_load_model(self):
-        from ml_service.predictor import get_predictor
+        from ml_service.food.predictor import get_predictor
 
         predictor = get_predictor()
         assert predictor.model is not None
         assert predictor.feature_builder is not None
 
     def test_predictor_predict(self):
-        from ml_service.predictor import get_predictor
+        from ml_service.food.predictor import get_predictor
 
         predictor = get_predictor()
 
@@ -139,7 +139,7 @@ class TestPredictor:
         assert 0 <= result_dict["confidence"] <= 100
 
     def test_predictor_predict_proba(self):
-        from ml_service.predictor import get_predictor
+        from ml_service.food.predictor import get_predictor
 
         predictor = get_predictor()
 
@@ -167,12 +167,12 @@ class TestExplainer:
     """Tests for SHAP Explainer."""
 
     def test_explainer_import(self):
-        from ml_service.explainer import FreshnessExplainer as Explainer
+        from ml_service.food.explainer import FreshnessExplainer as Explainer
 
         assert Explainer is not None
 
     def test_explainer_explain(self):
-        from ml_service.explainer import get_explainer
+        from ml_service.food.explainer import get_explainer
 
         explainer = get_explainer()
 

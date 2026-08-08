@@ -44,3 +44,23 @@ class DonationAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+from django.urls import path
+from django.template.response import TemplateResponse
+from .models import AgentPipeline
+
+@admin.register(AgentPipeline)
+class AgentPipelineAdmin(admin.ModelAdmin):
+    def get_urls(self):
+        urls = super().get_urls()
+        custom_urls = [
+            path('', self.admin_site.admin_view(self.pipeline_view), name='donations_agentpipeline_changelist'),
+        ]
+        return custom_urls + urls
+
+    def pipeline_view(self, request):
+        context = dict(
+            self.admin_site.each_context(request),
+            title="Agent Pipeline",
+        )
+        return TemplateResponse(request, "admin/agent_pipeline.html", context)

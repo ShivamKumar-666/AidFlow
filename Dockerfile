@@ -1,4 +1,4 @@
-# EcoFeast Django Dockerfile
+# AidFlow Django Dockerfile
 FROM python:3.13-slim
 
 # Set environment variables

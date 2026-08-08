@@ -11,7 +11,7 @@ class TestGenAIConfig:
     def test_config_import(self):
         from genai_service.config import TEXT_MODEL, VISION_MODEL, get_client
 
-        assert VISION_MODEL == "meta-llama/llama-4-scout-17b-16e-instruct"
+        assert VISION_MODEL == "llama-3.2-90b-vision-preview"
         assert TEXT_MODEL == "llama-3.3-70b-versatile"
 
         # Test getting client with a mock key to avoid ValueError

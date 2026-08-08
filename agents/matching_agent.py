@@ -27,7 +27,7 @@ def matching_agent(state: DonationState) -> DonationState:
     }
 
     try:
-        from rag_service.matcher import match_donation_to_ngos
+        from rag_service.food.matcher import match_donation_to_ngos
 
         donation = {
             "food_name": state.get("food_name", ""),

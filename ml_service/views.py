@@ -2,8 +2,8 @@ from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .explainer import get_explainer
-from .predictor import get_predictor
+from .food.explainer import get_explainer
+from .food.predictor import get_predictor
 
 
 class PredictFreshnessView(APIView):

@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px;">
+    <h2>Agent Pipeline Monitoring</h2>
+    <p>The LangGraph Agent Orchestration Pipeline runs on the React Frontend.</p>
+    <a href="http://localhost:5174/agent" target="_blank" style="display: inline-block; padding: 15px 30px; background-color: #417690; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 20px;">
+        Open Agent Pipeline
+    </a>
+    <script>
+        // Optional: Auto-redirect after 2 seconds
+        // setTimeout(() => { window.location.href = "http://localhost:5174/agent"; }, 2000);
+    </script>
+</div>
+{% endblock %}

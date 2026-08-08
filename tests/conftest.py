@@ -122,14 +122,12 @@ def pytest_configure():
 
 
 @pytest.fixture(scope="session")
-def django_db_setup():
+def django_db_setup(django_db_setup, django_db_blocker):
     """Set up database for testing."""
-    import django
     from django.db import connection
-
-    django.setup()
-    with connection.cursor() as cursor:
-        cursor.execute("PRAGMA foreign_keys = ON")
+    with django_db_blocker.unblock():
+        with connection.cursor() as cursor:
+            cursor.execute("PRAGMA foreign_keys = ON")
 
 
 @pytest.fixture

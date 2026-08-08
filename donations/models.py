@@ -15,6 +15,15 @@ class Donation(models.Model):
     recipient = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="claimed_donations"
     )
+    requested_by_shelter = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="requested_donations"
+    )
+    final_shelter = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="received_donations"
+    )
+    hidden_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name="hidden_donations", blank=True
+    )
 
     # Basic Info
     food_name = models.CharField(max_length=255)
@@ -35,10 +44,21 @@ class Donation(models.Model):
     texture = models.CharField(max_length=50, blank=True, default="firm")
     smell = models.CharField(max_length=50, blank=True, default="neutral")
 
+    # Medicine specific fields
+    donation_type = models.CharField(max_length=20, default="food", help_text="food or medicine")
+    drug_name = models.CharField(max_length=255, blank=True, default="")
+    drug_type = models.CharField(max_length=50, blank=True, default="")
+    months_to_expiry = models.FloatField(null=True, blank=True)
+    is_damaged = models.BooleanField(default=False)
+    is_refrigerated_properly = models.BooleanField(default=True)
+    quantity_units = models.IntegerField(null=True, blank=True)
+    viability_label = models.CharField(max_length=50, blank=True)
+
     # AI Results (Auto-filled)
     freshness_score = models.FloatField(null=True, blank=True)
     freshness_label = models.CharField(max_length=50, blank=True)
     confidence = models.FloatField(null=True, blank=True, help_text="ML model confidence %")
+    shap_explanation = models.JSONField(null=True, blank=True, help_text="SHAP feature importances")
 
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -84,7 +104,6 @@ class AgentRun(models.Model):
     started_at = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     duration_seconds = models.FloatField(null=True, blank=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -97,3 +116,30 @@ class AgentRun(models.Model):
     def __str__(self):
         food_name = self.donation.food_name if self.donation else "N/A"
         return f"Run for {food_name} — {self.status}"
+
+class AgentPipeline(Donation):
+    class Meta:
+        proxy = True
+        verbose_name = "Agent Pipeline"
+        verbose_name_plural = "Agent Pipelines"
+
+
+
+class ShelterRequest(models.Model):
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        FULFILLED = "fulfilled", "Fulfilled"
+        CANCELLED = "cancelled", "Cancelled"
+        
+    shelter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="shelter_requests")
+    fulfilled_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="fulfilled_requests", help_text="The NGO that fulfilled this request")
+    resource_type = models.CharField(max_length=20, help_text="food or medicine")
+    quantity_needed = models.CharField(max_length=100, help_text="e.g., '50 meals', '10 boxes of paracetamol'")
+    description = models.TextField(blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.OPEN)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"{self.shelter.username} needs {self.quantity_needed} of {self.resource_type} ({self.status})"

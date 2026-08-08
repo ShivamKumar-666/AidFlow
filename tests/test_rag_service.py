@@ -9,20 +9,20 @@ class TestRAGService:
     """Tests for RAG service components."""
 
     def test_ngo_embeddings_import(self):
-        from rag_service.ngo_embeddings import search_similar_ngos, upsert_ngo
+        from rag_service.food.ngo_embeddings import search_similar_ngos, upsert_ngo
 
         assert search_similar_ngos is not None
         assert upsert_ngo is not None
 
     def test_matcher_import(self):
-        from rag_service.matcher import match_donation_to_ngos
+        from rag_service.food.matcher import match_donation_to_ngos
 
         assert match_donation_to_ngos is not None
 
-    @patch("rag_service.ngo_embeddings.QdrantClient")
-    @patch("rag_service.ngo_embeddings.SentenceTransformer")
+    @patch("rag_service.food.ngo_embeddings.QdrantClient")
+    @patch("rag_service.food.ngo_embeddings.SentenceTransformer")
     def test_ngo_embeddings_init(self, mock_transformer, mock_qdrant):
-        from rag_service.ngo_embeddings import get_client, get_model
+        from rag_service.food.ngo_embeddings import get_client, get_model
 
         mock_transformer_instance = Mock()
         mock_transformer.return_value = mock_transformer_instance
@@ -39,9 +39,9 @@ class TestRAGService:
             assert model is not None
             assert client is not None
 
-    @patch("rag_service.matcher.search_similar_ngos")
+    @patch("rag_service.food.matcher.search_similar_ngos")
     def test_match_ngos_structure(self, mock_search):
-        from rag_service.matcher import match_donation_to_ngos
+        from rag_service.food.matcher import match_donation_to_ngos
 
         mock_search.return_value = [{"ngo_id": 1, "score": 0.85}]
 

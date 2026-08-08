@@ -26,8 +26,8 @@ class TestIntakeAgent:
 
         assert intake_agent is not None
 
-    @patch("ml_service.predictor.get_predictor")
-    @patch("ml_service.explainer.get_explainer")
+    @patch("ml_service.food.predictor.get_predictor")
+    @patch("ml_service.food.explainer.get_explainer")
     def test_intake_agent_success(self, mock_get_explainer, mock_get_predictor):
         from agents.intake_agent import intake_agent
 
@@ -92,8 +92,8 @@ class TestIntakeAgent:
         assert len(result["decision_trail"]) == 1
         assert result["decision_trail"][0]["agent"] == "intake"
 
-    @patch("ml_service.predictor.get_predictor")
-    @patch("ml_service.explainer.get_explainer")
+    @patch("ml_service.food.predictor.get_predictor")
+    @patch("ml_service.food.explainer.get_explainer")
     def test_intake_agent_error(self, mock_get_explainer, mock_get_predictor):
         from agents.intake_agent import intake_agent
 
@@ -322,7 +322,7 @@ class TestMatchingAgent:
 
         assert matching_agent is not None
 
-    @patch("rag_service.matcher.match_donation_to_ngos")
+    @patch("rag_service.food.matcher.match_donation_to_ngos")
     def test_matching_finds_ngos(self, mock_match):
         from agents.matching_agent import matching_agent
 
@@ -353,7 +353,7 @@ class TestMatchingAgent:
         assert result["assigned_ngo_name"] == "NGO One"
         assert result["current_ngo_index"] == 0
 
-    @patch("rag_service.matcher.match_donation_to_ngos")
+    @patch("rag_service.food.matcher.match_donation_to_ngos")
     def test_matching_finds_none(self, mock_match):
         from agents.matching_agent import matching_agent
 
@@ -380,7 +380,7 @@ class TestMatchingAgent:
         assert len(result["matched_ngos"]) == 0
         assert result["assigned_ngo_id"] is None
 
-    @patch("rag_service.matcher.match_donation_to_ngos")
+    @patch("rag_service.food.matcher.match_donation_to_ngos")
     def test_matching_handles_error(self, mock_match):
         from agents.matching_agent import matching_agent
 
