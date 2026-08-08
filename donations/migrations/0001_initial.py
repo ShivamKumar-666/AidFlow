@@ -61,7 +61,8 @@ class Migration(migrations.Migration):
                 ('freshness_score', models.FloatField(blank=True, null=True)),
                 ('freshness_label', models.CharField(blank=True, max_length=50)),
                 ('confidence', models.FloatField(blank=True, help_text='ML model confidence %', null=True)),
-                ('status', models.CharField(choices=[('pending', 'Pending'), ('claimed', 'Claimed'), ('picked_up', 'Picked Up'), ('delivered', 'Delivered'), ('expired', 'Expired')], default='pending', max_length=20)),
+                ('status', models.CharField(choices=[('pending', 'Pending'), ('claimed', 'Claimed'), ('picked_up', 'Picked Up'), (
+                    'delivered', 'Delivered'), ('expired', 'Expired')], default='pending', max_length=20)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('claimed_at', models.DateTimeField(blank=True, null=True)),

@@ -29,12 +29,14 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='donation',
             name='final_shelter',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='received_donations', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                    related_name='received_donations', to=settings.AUTH_USER_MODEL),
         ),
         migrations.AddField(
             model_name='donation',
             name='requested_by_shelter',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='requested_donations', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL,
+                                    related_name='requested_donations', to=settings.AUTH_USER_MODEL),
         ),
         migrations.CreateModel(
             name='ShelterRequest',
@@ -43,10 +45,12 @@ class Migration(migrations.Migration):
                 ('resource_type', models.CharField(help_text='food or medicine', max_length=20)),
                 ('quantity_needed', models.CharField(help_text="e.g., '50 meals', '10 boxes of paracetamol'", max_length=100)),
                 ('description', models.TextField(blank=True)),
-                ('status', models.CharField(choices=[('open', 'Open'), ('fulfilled', 'Fulfilled'), ('cancelled', 'Cancelled')], default='open', max_length=20)),
+                ('status', models.CharField(choices=[
+                 ('open', 'Open'), ('fulfilled', 'Fulfilled'), ('cancelled', 'Cancelled')], default='open', max_length=20)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
-                ('shelter', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='shelter_requests', to=settings.AUTH_USER_MODEL)),
+                ('shelter', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,
+                 related_name='shelter_requests', to=settings.AUTH_USER_MODEL)),
             ],
         ),
     ]
