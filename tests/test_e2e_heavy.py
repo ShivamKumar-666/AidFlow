@@ -38,8 +38,7 @@ def test_medicine_donation_e2e(mock_delay, api_client, db):
         "is_damaged": False,
         "is_refrigerated_properly": True,
     }
-
-    response = api_client.post('/api/donations/create/', payload, format='json')
+    response = api_client.post('/api/donations/create/', payload, format='json', secure=True)
 
     assert response.status_code == 201
 
