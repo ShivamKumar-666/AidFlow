@@ -127,7 +127,8 @@ def django_db_setup(django_db_setup, django_db_blocker):
     from django.db import connection
     with django_db_blocker.unblock():
         with connection.cursor() as cursor:
-            cursor.execute("PRAGMA foreign_keys = ON")
+            if connection.vendor == 'sqlite':
+                cursor.execute("PRAGMA foreign_keys = ON")
 
 
 @pytest.fixture
