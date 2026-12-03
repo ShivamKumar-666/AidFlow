@@ -1,7 +1,7 @@
 # AidFlow — Multi-Domain Essential Goods Redistribution Platform
 ### Autonomous, Multi-Agent Food & Medicine Redistribution Orchestration System
 
-**Status: Production-Ready ✅ | Django System Check: 0 Issues | Security: Hardened**
+**Status: Production-Ready | Django System Check: 0 Issues | Security: Hardened**
 
 **AidFlow** is a full-stack, agentic platform that extends food waste redistribution into a broader essential-goods ecosystem — adding pharmaceutical viability modeling, a hybrid Medicine Verification Agent, and a dual RAG schema alongside the existing food rescue pipeline.
 
@@ -11,7 +11,7 @@ The system automates the routing of surplus goods (food and medicine) from donor
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 | Feature | Description | Origin |
 |---|---|---|
@@ -28,7 +28,7 @@ The system automates the routing of surplus goods (food and medicine) from donor
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -64,7 +64,7 @@ The system automates the routing of surplus goods (food and medicine) from donor
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 AidFlow/
@@ -98,7 +98,7 @@ AidFlow/
 
 ---
 
-## 🤖 Medicine Pipeline (Original)
+## Medicine Pipeline (Original)
 
 The medicine pipeline is the core original contribution of AidFlow. It runs parallel to the inherited food pipeline, triggered whenever `goods_type == "medicine"`.
 
@@ -140,7 +140,7 @@ The `medicine_verification_agent` uses **deterministic rules first, LLM fallback
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Docker and Docker Compose
@@ -158,8 +158,8 @@ GROQ_API_KEY=your_groq_api_key
 POSTGRES_DB=aidflow
 POSTGRES_USER=aidflow
 POSTGRES_PASSWORD=your_secure_password
-QDRANT_URL=http://qdrant:6333
-CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+QDRANT_URL=http://qdrant:xyz
+CORS_ALLOWED_ORIGINS=http://xyz:0000,http://xyz:0000
 ```
 
 > **Security note:** The `SECRET_KEY` validator will reject any key matching insecure patterns (`change-me`, `your_key_here`, `example`, etc.). Always generate a fresh key.
@@ -179,13 +179,6 @@ Double-click: rebuild.bat
 # 3. Daily Start (Starts everything in seconds)
 Double-click: start.bat
 ```
-
-This automatically starts and migrates:
-- **Django API** at `http://localhost:8000`
-- **React Frontend** at `http://localhost:5173` (Opens automatically)
-- **PostgreSQL** at `localhost:5432`
-- **Redis** at `localhost:6379`
-- **Qdrant Vector DB** at `localhost:6333`
 
 To completely stop all servers, simply double-click `stop.bat`.
 
@@ -217,13 +210,6 @@ npm run dev
 
 ---
 
-## 👑 Administrator Guide
-
-The Django Admin Panel gives you complete control over users, donations, and system data.
-
-### Accessing the Admin Panel
-1. Make sure your backend is running (`start.bat`).
-2. Visit **http://localhost:8000/admin/** in your browser.
 
 ### How to Create an Admin
 
@@ -244,7 +230,7 @@ You will be prompted to enter a username, email, and password. Once created, you
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ```bash
 # Run full test suite
@@ -267,7 +253,7 @@ The test suite covers:
 
 ---
 
-## 🔌 Key API Endpoints
+## Key API Endpoints
 
 | Method | URL | Description |
 |---|---|---|
@@ -284,7 +270,7 @@ All endpoints require authentication (`credentials: 'include'` for cross-origin 
 
 ---
 
-## 🔒 Security
+## Security
 
 - **Secret key validation:** Django startup rejects weak `SECRET_KEY` values at boot time
 - **CSRF protection:** All frontend `POST` requests include `X-CSRFToken` headers
@@ -294,7 +280,7 @@ All endpoints require authentication (`credentials: 'include'` for cross-origin 
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Component | Tool | Notes |
 |---|---|---|
@@ -312,7 +298,7 @@ All endpoints require authentication (`credentials: 'include'` for cross-origin 
 
 ---
 
-## 📋 Pre-Demo Checklist
+## Pre-Demo Checklist
 
 Run this before every demo, recording, or viva session:
 
@@ -337,8 +323,6 @@ python manage.py shell -c "from users.models import CustomUser; print(list(Custo
 ```
 
 ---
-
-## Attribution
 
 ## Attribution
 
